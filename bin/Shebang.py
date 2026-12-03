@@ -7,7 +7,7 @@ import sys
 from textwrap import dedent
 import time
 
-YEAR = '2025'
+YEAR = '2026'
 
 def WriteFile(daynum, year):
   filename = f'prog{year}{daynum:>02}.py'
@@ -21,28 +21,28 @@ def WriteFile(daynum, year):
     fh.write(f"DATA = 'data{year}{daynum:>02}.txt'\n")
     fh.write(f"#DATA = 'testdata{year}{daynum:>02}.txt'\n\n")
     fh.write(dedent('''
-                    def GetData(datafile):
+                    def get_data(datafile):
                       """Read input into a list of lines."""
-                      with open(datafile, 'r') as fh:
+                      with open(datafile, mode='r', encoding='utf-8') as fh:
                         lines = [i.strip() for i in fh]
                       return lines
 
 
-                    def Part1(lines):
+                    def part_1(lines):
                       """Part 1."""
                       return None
 
 
-                    def Part2(lines):
+                    def part_2(lines):
                       """Part 2."""
                       return None
 
 
                     def main():
                       """main"""
-                      lines = GetData(DATA)
-                      print(f'Part 1: {Part1(lines)}')
-                      print(f'Part 2: {Part2(lines)}')
+                      lines = get_data(DATA)
+                      print(f'Part 1: {part_1(lines)}')
+                      print(f'Part 2: {part_2(lines)}')
 
 
                     if __name__ == '__main__':
