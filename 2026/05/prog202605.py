@@ -2,7 +2,6 @@
 # file created 2026-Dec-05 16:20
 """https://adventofcode.com/2026/day/5"""
 
-from h_test import h_test
 from functools import reduce
 from itertools import product
 
@@ -22,38 +21,51 @@ def get_data(datafile):
 
 
 def append_func(num):
+    """Generate the append function for num."""
     def inner_f(total):
-        return (total * 10) + num
+        total_new = (total * 10) + num
+        return total_new if total_new < 10000 else total
     return inner_f
 
 
 def multiply_func(num):
+    """Generate the multiply function for num."""
     def inner_f(total):
-        return total * num
+        total_new = total * num
+        return total_new if total_new < 10000 else total
     return inner_f
 
 
 def intdiv_func(num):
+    """Generate floor division for num."""
     def inner_f(total):
-        return total // num
+        total_new = total // num
+        return total_new if total_new < 10000 else total
     return inner_f
 
 
 def swap_func(num1, num2):
+    """Generate swap digits function."""
     def inner_f(total):
-        return int(str(total).replace(num1, num2))
+        total_new = int(str(total).replace(num1, num2))
+        return total_new if total_new < 10000 else total
     return inner_f
 
 
 def octal(total):
-    return int(oct(total)[2:])
+    """Generate octal function."""
+    total_new = int(oct(total)[2:])
+    return total_new if total_new < 10000 else total
 
 
 def bksp(total):
-    return total // 10
+    """Generate truncate last digit function."""
+    total_new = total // 10
+    return total_new if total_new < 10000 else total
 
 
 def parse_button(button):
+    """Parse a button definition and return the function described."""
     if len(button) == 1:
         return append_func(int(button))
     if button.startswith('*'):
@@ -72,6 +84,11 @@ def parse_button(button):
     raise ButtonNotFound
 
 
+def raw_to_str(buttons_raw):
+    """Turn '[9] [oct] [/2] into ['9', 'oct', '/2']"""
+    return buttons_raw.replace('[', '').replace(']', '').split()
+
+
 def part_1(buttons):
     """Part 1."""
     numbers_set = {0,}
@@ -83,51 +100,15 @@ def part_1(buttons):
     return numbers_set
 
 
-def part_2(lines):
+def part_2(numbers_set, buttons):
     """Part 2."""
-    return None
-
-
-def raw_to_str(buttons_raw):
-    return buttons_raw.replace('[', '').replace(']', '').split()
-
-
-def mash_buttons(n_buttons):
-    """Takes a list of n functions, reduces them starting with 0."""
-    return reduce(lambda total, x: x(total), n_buttons, 0)
-
-
-def test_reduce():
-    cases = [
-             ['[9] [oct] [bksp]', 1],
-             ['[9] [/2] [/2]', 2],
-             ['[9] [/2]', 4],
-             ['[9] [oct] [/2]', 5],
-             ['[9] [*9] [bksp]', 8],
-             ['[9]', 9],
-             ['[9] [oct]', 11],
-             ['[9] [oct] [oct]', 13],
-             ['[9] [/2] [*9]', 36],
-             ['[9] [*9] [/2]', 40],
-             ['[9] [9] [/2]', 49],
-             ['[9] [*9]', 81],
-             ['[9] [*9] [1->9]', 89],
-             ['[9] [9]', 99],
-             ['[9] [oct] [9]', 119],
-             ['[9] [*9] [oct]', 121],
-             ['[9] [9] [oct]', 143],
-             ['[9] [*9] [*9]', 729],
-             ['[9] [*9] [9]', 819],
-             ['[9] [9] [*9]', 891],
-             ['[9] [9] [9]', 999],
-            ]
-    for c in cases:
-        buttons_raw, expected = c
-        buttons_str = raw_to_str(buttons_raw)
-        buttons = list(map(parse_button, buttons_str))
-        actual = reduce(lambda total, x: x(total), buttons, 0)
-        passing = 'PASS' if actual == expected else 'FAIL'
-        print(f'{passing}: {buttons_str} -> {actual} (expected {expected})')
+    new_numbers = {b(n) for n in numbers_set for b in buttons
+                   if b(n) not in numbers_set}
+    while new_numbers:
+        numbers_set = numbers_set.union(new_numbers)
+        new_numbers = {b(n) for n in numbers_set for b in buttons
+                       if b(n) not in numbers_set}
+    return sum(numbers_set)
 
 
 def main():
@@ -136,8 +117,9 @@ def main():
     buttons_str = buttons_raw.replace('[', '').replace(']', '').split()
     buttons = list(map(parse_button, buttons_str))
 
-    print(f'Part 1: {sum(part_1(buttons))}')
-    # print(f'Part 2: {part_2(lines)}')
+    numbers_set = part_1(buttons)
+    print(f'Part 1: {sum(numbers_set)}')
+    print(f'Part 2: {part_2(numbers_set, buttons)}')
 
 
 if __name__ == '__main__':
