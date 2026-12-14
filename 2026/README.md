@@ -45,9 +45,9 @@
     with repeats.
   - I used an overly clever reduce() on each list of 3 button presses and kept
     track of what the results were; they were mostly zeros.
-  - For part 2, I should iterated over the list of resulting numbers to see if
+  - For part 2, I iterated over the list of resulting numbers to see if
     any button produced any new number. When new numbers stop appearing, we
-    will have a closed set, which I then added up.
+    were done, and I then added up the numbers.
   - I had to modify the functions so that they would do nothin if the result
     were more than 4 digits.
 
