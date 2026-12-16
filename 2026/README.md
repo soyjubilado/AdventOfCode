@@ -60,3 +60,10 @@
     joining the two (using a pathfinding algorithm). I did this, and got the
     correct answer -- but DOH! It was the not the most straighforward method
     and it completely left out the things I needed to do to solve part 2.
+  - For real, the first edge of the perimeter can be used to construct the
+    entire grid, using an arbitrary corner as (0, 0). Then, there are 4
+    possible rotations, and mirror images, for a total of 8 possible
+    orientations. For each orientation, map 1 to (47, 30) and determine
+    delta-x and delta-y, which are added to the coordinates of 2 and 3. If
+    those match the correct coordinates, add delta-x and delta-y to the
+    coordinates of 2026.
