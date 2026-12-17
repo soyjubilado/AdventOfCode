@@ -35,11 +35,43 @@
 
 ### Day 4
 
-  - Still figuring it out. Finished part 1 by a brutish method.
+  - I genuinely did not have a clue when I looked at the problem. I thought
+    there would be some clever solution involving co-prime list indexes, but I
+    couldn't see it. So for part 1, I solved it using brute force.
+
+  - I knew that the substring would require all the letters that were present
+    in the larger string; so there was a minimum size to start with. Then I
+    generated every possible substring of size 1, 2, 3, etc. and checked
+    whether it could generate the target string. This worked for small target
+    strings.
+
+  - For part 2, brute force wouldn't even work on the example. I did come up
+    with this algorithm:
+
+    - Create a dictionary of the indexes of every letter. The keys are the
+      letters, and the values are a list of indexes.
+    - The smallest possible answer N is the number of letters. The largest
+      possible answer N is the length of the string.
+    - For every possible N, starting at the smallest, apply
+
+      `lambda x: x % n`
+
+      to every element in the list of indexes of every letter in the
+      dictionary of indexes. Eliminate duplicates. If every letter has a
+      unique set of modded indexes, and those sets don't overlap, that is the
+      N we are seeking.
+
+  - Why this works: Say the substring is length 16. All the letters (say A, B,
+    C) will appear in the substring at least once. Every occurrence of A past
+    the substring will be at the same index it appears in the substring, mod
+    16. No two letters can occupy the same spot in the substring. If two
+    letters need to occupy the same spot, then N is not the answer.
+
+  - I have left the brute-force methods for part 1 even though the method in
+    part 2 would solve those as well.
 
 ### Day 5
 
-  - Part 1 only for now
   - I used closures to create appropriate functions, then put the functions in
     a list; then used itertools.product to produce every possible permutation,
     with repeats.
