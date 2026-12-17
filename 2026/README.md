@@ -35,7 +35,7 @@
 
 ### Day 4
 
-  - skipped! I was busy.
+  - Still figuring it out. Finished part 1 by a brutish method.
 
 ### Day 5
 
